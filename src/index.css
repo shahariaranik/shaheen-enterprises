@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { font-variant-numeric: tabular-nums; }
+  html { scroll-behavior: smooth; }
+  body { @apply min-h-screen; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+}
+
+@layer components {
+  .card { @apply bg-white rounded-2xl border border-border p-5; }
+  .card-compact { @apply bg-white rounded-2xl border border-border p-3.5; }
+  .pill { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .pill-green { @apply pill bg-status-green-bg text-status-green; }
+  .pill-amber { @apply pill bg-status-amber-bg text-status-amber; }
+  .pill-red { @apply pill bg-status-red-bg text-status-red; }
+  .pill-blue { @apply pill bg-status-blue-bg text-status-blue; }
+  .pill-gray { @apply pill bg-gray-100 text-ink-muted; }
+  .btn-primary { @apply px-4 py-2 bg-accent text-white rounded-xl text-sm font-medium hover:bg-blue-700 active:scale-[0.99] transition-all disabled:opacity-50; }
+  .btn-secondary { @apply px-4 py-2 bg-white border border-border text-ink-secondary rounded-xl text-sm font-medium hover:bg-gray-50 active:scale-[0.99] transition-all; }
+  .section-label { @apply text-[11px] font-semibold uppercase tracking-wider text-ink-muted; }
+  .metric-value { @apply text-2xl font-bold text-ink; }
+  .metric-label { @apply text-xs text-ink-muted mt-0.5; }
+  .table-header { @apply text-[11px] font-semibold uppercase tracking-wider text-ink-muted px-4 py-3 text-left bg-canvas-light border-b border-border; }
+  .table-cell { @apply px-4 py-3 text-sm border-b border-border; }
+  .input-field { @apply w-full rounded-xl border-border bg-white px-3.5 py-2 text-sm placeholder:text-ink-muted focus:border-accent focus:ring-2 focus:ring-accent/15 transition-all; }
+  .sidebar-item { @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-ink-secondary hover:bg-canvas-light hover:text-ink transition-all cursor-pointer; }
+  .sidebar-item-active { @apply sidebar-item bg-accent/10 text-accent font-medium; }
+}
